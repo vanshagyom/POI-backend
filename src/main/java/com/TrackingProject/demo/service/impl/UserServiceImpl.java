@@ -1,5 +1,6 @@
 package com.TrackingProject.demo.service.impl;
 
+import com.TrackingProject.demo.dto.ConsentDTO;
 import com.TrackingProject.demo.dto.UserDTO;
 import com.TrackingProject.demo.dto.UserResponseDTO;
 import com.TrackingProject.demo.entity.User;
@@ -29,5 +30,18 @@ public class UserServiceImpl implements UserService {
         UserResponseDTO userDTO1 = userMapper.toUserDTO(save);
 
         return userDTO1;
+    }
+
+    @Override
+    public UserResponseDTO updateConsent(Long userId, ConsentDTO consentDTO) {
+        User userNotFound = userRepository.findById(userId).orElseThrow(
+                () -> new RuntimeException("User not found")
+        );
+
+        userNotFound.setConsent(consentDTO.getConsent());
+
+        User save = userRepository.save(userNotFound);
+
+        return userMapper.toUserDTO(save);
     }
 }

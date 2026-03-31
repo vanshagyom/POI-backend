@@ -49,9 +49,8 @@ public class OverPassClient {
                         String.class
                 );
 
-                // ✅ IMPORTANT FIX: Check if response is valid JSON
                 if (response != null && response.trim().startsWith("{")) {
-                    return response; // ✅ valid JSON
+                    return response;
                 } else {
                     System.out.println("Invalid response (HTML/error) from: " + server);
                 }

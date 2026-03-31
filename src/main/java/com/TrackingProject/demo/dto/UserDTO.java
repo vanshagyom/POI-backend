@@ -1,11 +1,12 @@
 package com.TrackingProject.demo.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import lombok.Builder;
-import lombok.Data;
+import lombok.*;
 
 @Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class UserDTO {
 
     @NotBlank
@@ -17,6 +18,5 @@ public class UserDTO {
     @NotBlank
     private String password;
 
-    @NotBlank
     private boolean consent;
 }
