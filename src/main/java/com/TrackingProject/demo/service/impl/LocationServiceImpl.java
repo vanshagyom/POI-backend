@@ -27,7 +27,7 @@ public class LocationServiceImpl implements LocationService {
 
     private final ObjectMapper mapper = new ObjectMapper();
 
-    private static final double THRESHOLD = 50.0;
+    private static final double THRESHOLD = 5.0;
     private static final int STABILITY_COUNT = 3;
     private static final int COOLDOWN_HOURS = 4;
 
@@ -65,9 +65,10 @@ public class LocationServiceImpl implements LocationService {
                 lastFetchTime = System.currentTimeMillis();
 
                 System.out.println("POIs refreshed");
+                cachedPOIs.forEach(System.out::println);
 
             } catch (Exception e) {
-                System.out.println("Failed to fetch POIs");
+                System.out.println("Failed to fetch POIs: " + e.getMessage());
             }
         }
 
@@ -194,17 +195,31 @@ public class LocationServiceImpl implements LocationService {
                             node.path("tags").path("amenity").asText() :
                             node.path("tags").path("shop").asText("unknown");
 
+                    // Handle both 'center' (Polygons like Malls) and direct lat/lon (Nodes)
+                    double poiLat;
+                    double poiLon;
+
+                    if (node.has("center")) {
+                        poiLat = node.path("center").get("lat").asDouble();
+                        poiLon = node.path("center").get("lon").asDouble();
+                    } else if (node.has("lat") && node.has("lon")) {
+                        poiLat = node.get("lat").asDouble();
+                        poiLon = node.get("lon").asDouble();
+                    } else {
+                        continue;
+                    }
+
                     pois.add(new POIDTO(
                             name,
-                            node.get("lat").asDouble(),
-                            node.get("lon").asDouble(),
+                            poiLat,
+                            poiLon,
                             type
                     ));
                 }
             }
 
         } catch (Exception e) {
-            System.out.println("JSON parsing failed");
+            System.out.println("JSON parsing failed: " + e.getMessage());
         }
 
         return pois;
@@ -233,7 +248,7 @@ public class LocationServiceImpl implements LocationService {
                 lastLon = lon;
                 lastFetchTime = System.currentTimeMillis();
             } catch (Exception e) {
-                System.out.println("Failed to fetch POIs");
+                System.out.println("Failed to fetch POIs: " + e.getMessage());
             }
         }
 

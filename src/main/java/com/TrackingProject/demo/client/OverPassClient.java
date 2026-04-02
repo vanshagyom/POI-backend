@@ -26,11 +26,11 @@ public class OverPassClient {
         String query = String.format("""
             [out:json][timeout:20];
             (
-              node["amenity"="restaurant"](around:200,%f,%f);
-              node["amenity"="fuel"](around:200,%f,%f);
-              node["shop"="mall"](around:200,%f,%f);
+              nwr["amenity"="restaurant"](around:150,%f,%f);
+              nwr["amenity"="fuel"](around:150,%f,%f);
+              nwr["shop"="mall"](around:150,%f,%f);
             );
-            out body;
+            out center;
         """, lat, lon, lat, lon, lat, lon);
 
         HttpHeaders headers = new HttpHeaders();

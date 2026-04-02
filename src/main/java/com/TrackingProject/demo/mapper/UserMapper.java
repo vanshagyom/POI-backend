@@ -35,6 +35,7 @@ public class UserMapper {
         }
 
         return UserResponseDTO.builder()
+                .id(user.getId())
                 .name(user.getName())
                 .email(user.getEmail())
                 .consent(user.getConsent())

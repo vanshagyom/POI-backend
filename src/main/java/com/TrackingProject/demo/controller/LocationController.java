@@ -6,6 +6,7 @@ import com.TrackingProject.demo.dto.NearbyPOIResponse;
 import com.TrackingProject.demo.dto.POIResponse;
 import com.TrackingProject.demo.service.LocationService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,27 +14,28 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/location")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*") // for frontend testing
+@CrossOrigin(origins = "http://localhost:5173") // your Vue app URL
+
 public class LocationController {
 
     private final LocationService locationService;
 
 
     @PostMapping("/update")
-    public POIResponse updateLocation(@RequestBody LocationRequest request) {
-        return locationService.processLocation(request);
+    public ResponseEntity<POIResponse> updateLocation(@RequestBody LocationRequest request) {
+        return ResponseEntity.ok(locationService.processLocation(request));
     }
 
     @GetMapping("/history/{userId}")
-    public List<HistoryResponse> getHistory(@PathVariable Long userId) {
-        return locationService.getUserHistory(userId);
+    public ResponseEntity<List<HistoryResponse>> getHistory(@PathVariable Long userId) {
+        return ResponseEntity.ok(locationService.getUserHistory(userId));
     }
 
     @GetMapping("/pois")
-    public List<NearbyPOIResponse> getNearbyPOIs(
+    public ResponseEntity<List<NearbyPOIResponse>> getNearbyPOIs(
             @RequestParam double latitude,
             @RequestParam double longitude
     ) {
-        return locationService.getNearbyPOIs(latitude, longitude);
+        return ResponseEntity.ok(locationService.getNearbyPOIs(latitude, longitude));
     }
 }

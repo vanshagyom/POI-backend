@@ -13,6 +13,10 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Builder
 public class UserResponseDTO {
+
+    @NotBlank
+    private Long id;
+
     @NotBlank
     private String name;
 

@@ -35,7 +35,6 @@ public class SecurityConfig {
                         .anyRequest().permitAll()
                 )
 
-                // for H2 console
                 .headers(headers ->
                         headers.frameOptions(frame -> frame.sameOrigin())
                 );
