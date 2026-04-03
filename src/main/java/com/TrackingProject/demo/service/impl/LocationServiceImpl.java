@@ -4,6 +4,7 @@ import com.TrackingProject.demo.client.OverPassClient;
 import com.TrackingProject.demo.dto.*;
 import com.TrackingProject.demo.entity.User;
 import com.TrackingProject.demo.entity.VisitedPOI;
+import com.TrackingProject.demo.exception.ResourceNotFoundException; // 👈 NEW IMPORT
 import com.TrackingProject.demo.repository.UserRepository;
 import com.TrackingProject.demo.repository.VisitedPOIRepository;
 import com.TrackingProject.demo.service.LocationService;
@@ -45,8 +46,9 @@ public class LocationServiceImpl implements LocationService {
     @Override
     public POIResponse processLocation(LocationRequest request) {
 
+        // 👇 UPDATED: Now uses your custom exception!
         User user = userRepository.findById(request.getUserId())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + request.getUserId()));
 
         if (!user.getConsent()) {
             return new POIResponse(false, null, "No consent");
