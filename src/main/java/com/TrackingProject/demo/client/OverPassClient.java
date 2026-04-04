@@ -33,6 +33,7 @@ public class OverPassClient {
             out center;
         """, lat, lon, lat, lon, lat, lon);
 
+
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.TEXT_PLAIN);
         headers.set("User-Agent", "POI-Tracker-App");
